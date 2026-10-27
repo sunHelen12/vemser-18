@@ -40,7 +40,7 @@ container estava em execução.
 6. Clonei o projeto do exemplo do tutorial Docker:
 git clone https://github.com/docker/getting-started-todo-app
 
-7. Entrei no diretório clonado e apaguei o diretório .git do projeto:
+7. Entrei na pasta do projeto com o cd e apaguei o .git do projeto clonado com o comando rm: 
 
 cd getting-started-todo-app
 rm -rf .git
@@ -48,7 +48,12 @@ rm -rf .git
 Obs: Eu fiz isso para que o diretório clonado não se torne um outro repositório
 dentro do meu repositório.
 
-8. Usando o comando mv, eu renomeei o arquivo compose.yaml para docker-compose.yml:
+8. No VS Code mesmo, eu movi os arquivos do projeto clonado para o diretório 02-task-final, e apaguei 
+o diretório do projeto clonado. Retornei para o diretório 02-task-final com o comando cd:
+
+cd ..
+
+9. Usando o comando mv, eu renomeei o arquivo compose.yaml para docker-compose.yml:
 
 mv compose.yaml docker-compose.yml
 
@@ -67,7 +72,7 @@ Obs: Validei o arquivo docker-compose.yml com o comando:
 
 docker compose config
 
-9. Então eu executei o comando docker compose up para subir os serviços definidos no arquivo
+10. Então eu executei o comando docker compose up para subir os serviços definidos no arquivo
 docker-compose.yml:
 
 docker compose up --build --detach 
@@ -79,46 +84,46 @@ flag --detach (podemos usar -d) para executar os containers em segundo plano.
 Acessei o endereço http://localhost e apareceu uma tela de aplicativo para adicionar itens a uma 
 lista. 
 
-10. Usei comando docker compose ps para ver os containers em execução:
+11. Usei comando docker compose ps para ver os containers em execução:
 
 docker compose ps
 
 E obtive isso:
 
-getting-started-todo-app-backend-1      getting-started-todo-app-backend   "docker-entrypoint.s…"   backend      14 minutes ago   Up 14 minutes
-getting-started-todo-app-client-1       getting-started-todo-app-client    "docker-entrypoint.s…"   client       14 minutes ago   Up 14 minutes
-getting-started-todo-app-mysql-1        mysql:9.3                          "docker-entrypoint.s…"   mysql        14 minutes ago   Up 14 minutes (healthy)   3306/tcp, 33060/tcp
-getting-started-todo-app-phpmyadmin-1   phpmyadmin                         "/docker-entrypoint.…"   phpmyadmin   14 minutes ago   Up 14 minutes             80/tcp
-getting-started-todo-app-proxy-1        traefik:v3.6                       "/entrypoint.sh --pr…"   proxy        14 minutes ago   Up 14 minutes             0.0.0.0:80->80/tcp, [::]:80->80/tcp
+02-task-final-backend-1      02-task-final-backend   "docker-entrypoint.s…"   backend      About a minute ago   Up About a minute
+02-task-final-client-1       02-task-final-client    "docker-entrypoint.s…"   client       About a minute ago   Up About a minute
+02-task-final-mysql-1        mysql:9.3               "docker-entrypoint.s…"   mysql        About a minute ago   Up About a minute (healthy)   3306/tcp, 33060/tcp
+02-task-final-phpmyadmin-1   phpmyadmin              "/docker-entrypoint.…"   phpmyadmin   About a minute ago   Up About a minute             80/tcp
+02-task-final-proxy-1        traefik:v3.6            "/entrypoint.sh --pr…"   proxy        About a minute ago   Up About a minute             0.0.0.0:80->80/tcp, [::]:80->80/tcp
 
-11. Depois eu construí a imagem do projeto a partir do Dockerfile do projeto com o comando docker build:
+12. Depois eu construí a imagem do projeto a partir do Dockerfile do projeto com o comando docker build:
 
 docker build --tag sunhelen/getting-started-todo-app .
 
 Obs: Usei o --tag (podemos usar -t) para nomear a imagem com o meu username do Docker Hub e o nome do projeto.
 
-12. Depois eu criei o container a partir da imagem que eu construí com o comando docker run:
+13. Depois eu criei o container a partir da imagem que eu construí com o comando docker run:
 
 docker run --detach --name todo --publish 8080:3000 sunhelen/getting-started-todo-app
 
 Obs: Usei o comando docker ps para verificar:
 108d320304a8   sunhelen/getting-started-todo-app   "docker-entrypoint.s…"   31 seconds ago   Up 30 seconds             0.0.0.0:8080->3000/tcp, [::]:8080->3000/tcp   todo
 
-13. Fiz o login com o comando docker login para enviar a imagem para o Docker Hub:
+14. Fiz o login com o comando docker login para enviar a imagem para o Docker Hub:
 
 docker login
 
 Criei o repositório público getting-started-todo-app no Docker Home. 
 
-14. Por fim, enviei a imagem para o meu Docker Hub com o comando docker push:
+15. Por fim, enviei a imagem para o meu Docker Hub com o comando docker push:
 
 docker push sunhelen/getting-started-todo-app
 
-15. Removi o container com o comando docker rm e a flag -f (--force):
+16. Removi o container com o comando docker rm e a flag -f (--force):
 
 docker rm --force todo
 
-16. Depois removi todos os serviços do docker-compose com o comando docker compose down: 
+17. Depois removi todos os serviços do docker-compose com o comando docker compose down: 
 
 docker compose down --volumes
 
