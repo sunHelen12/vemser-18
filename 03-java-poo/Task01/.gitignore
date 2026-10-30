@@ -1,0 +1,9 @@
+# IDE (IntelliJ)
+.idea/
+*.iml
+
+# Saída de compilação
+out/
+
+# Arquivos compilados
+*.class
