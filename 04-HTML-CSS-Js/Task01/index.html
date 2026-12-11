@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Porto Humano: plano de saúde acessível, com atendimento para todas as pessoas."
+    />
+    <title>Início | Porto Humano</title>
+
+    <!-- favicon -->
+    <link rel="icon" href="favicon.ico" />
+
+    <!-- fonte acessível: Atkinson Hyperlegible -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- skip link: primeiro item focável da página -->
+    <a class="skip-link" href="#conteudo-principal"
+      >Pular para o conteúdo principal</a
+    >
+
+    <header class="cabecalho">
+      <!-- barra de acessibilidade -->
+      <section
+        class="barra-acessibilidade"
+        aria-label="Recursos de acessibilidade"
+      >
+        <button
+          type="button"
+          id="btn-diminuir"
+          aria-label="A- diminuir tamanho do texto"
+        >
+          A-
+        </button>
+        <button
+          type="button"
+          id="btn-aumentar"
+          aria-label="A+ aumentar tamanho do texto"
+        >
+          A+
+        </button>
+        <button type="button" id="btn-contraste" aria-pressed="false">
+          Alto contraste
+        </button>
+      </section>
+
+      <nav class="menu" aria-label="Navegação principal">
+        <a href="index.html" class="logo">
+          <img src="img/logo.png" alt="" width="512" height="512" />
+          <span>Porto Humano</span>
+        </a>
+        <ul>
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="planos.html">Planos e coberturas</a></li>
+          <li><a href="contato.html">Cotação e atendimento</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="conteudo-principal">
+      <!-- topo da página: título principal ao lado da imagem do banner -->
+      <section class="hero" aria-labelledby="titulo-principal">
+        <div class="hero-texto">
+          <h1 id="titulo-principal">
+            Cuidado de saúde que
+            <span class="destaque">acolhe todas as pessoas</span>
+          </h1>
+          <p>
+            Na Porto Humano, você encontra planos com rede acessível,
+            atendimento em Libras e informações em linguagem simples.
+          </p>
+          <div class="hero-acoes">
+            <a class="botao" href="planos.html">Conheça os planos</a>
+            <a class="botao botao-secundario" href="contato.html"
+              >Pedir cotação</a
+            >
+          </div>
+        </div>
+
+        <!-- banner informativo com controle de filtro visual -->
+        <figure class="hero-imagem">
+          <img
+            src="img/banner-atendimento.jpg"
+            alt="Pessoas diversas, entre elas um cadeirante, uma mulher cega e um homem surdo, atravessando uma passarela acessível em direção à clínica Porto Humano"
+            width="1024"
+            height="576"
+            id="imagem-banner"
+            fetchpriority="high"
+          />
+          <figcaption>
+            Nossas clínicas próprias têm rampas, piso tátil, placas em braille e
+            atendimento em Libras.
+          </figcaption>
+          <button type="button" id="btn-filtro" aria-pressed="false">
+            Imagem em preto e branco
+          </button>
+        </figure>
+      </section>
+
+      <!-- diferenciais: h2 para a seção, h3 para cada card -->
+      <section class="diferenciais" aria-labelledby="titulo-diferenciais">
+        <h2 id="titulo-diferenciais">Por que escolher a Porto Humano</h2>
+
+        <article class="card">
+          <h3>Atendimento em Libras</h3>
+          <p>
+            Intérpretes de Libras nas clínicas e por videochamada, sem custo
+            adicional.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Rede acessível</h3>
+          <p>
+            Clínicas próprias e rede credenciada com rampas, banheiros adaptados
+            e sinalização em braille.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Linguagem simples</h3>
+          <p>
+            Contratos e informações escritos de forma clara, com explicação dos
+            termos técnicos.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Teleconsulta 24 horas</h3>
+          <p>
+            Consulte um médico de casa, a qualquer hora, com legendas ao vivo.
+          </p>
+        </article>
+      </section>
+
+      <!-- passo a passo: lista ordenada -->
+      <section class="passos" aria-labelledby="titulo-passos">
+        <h2 id="titulo-passos">Como pedir autorização de uma consulta</h2>
+        <ol>
+          <li>
+            Acesse a página de <a href="contato.html">cotação e atendimento</a>.
+          </li>
+          <li>Escolha o tipo de atendimento "Autorização de consulta".</li>
+          <li>Informe seus dados e anexe o pedido médico.</li>
+          <li>Receba a resposta por e-mail ou telefone em até 2 dias úteis.</li>
+        </ol>
+      </section>
+
+      <!-- acesso rápido a atendimento e emergência -->
+      <section class="atendimento" aria-labelledby="titulo-atendimento">
+        <h2 id="titulo-atendimento">Canais de atendimento</h2>
+
+        <article class="card card-emergencia">
+          <h3>Emergência</h3>
+          <p>Em caso de risco de vida, ligue imediatamente para o SAMU.</p>
+          <a class="botao botao-emergencia" href="tel:192"
+            >Ligar para o SAMU (192)</a
+          >
+        </article>
+
+        <article class="card">
+          <h3>Central do beneficiário</h3>
+          <p>Atendimento 24 horas, todos os dias.</p>
+          <a class="botao" href="tel:08000001234">Ligar para 0800 000 1234</a>
+        </article>
+
+        <article class="card">
+          <h3>Atendimento online</h3>
+          <p>Solicite cotação, autorização ou tire dúvidas pelo formulário.</p>
+          <a class="botao" href="contato.html">Ir para o formulário</a>
+        </article>
+      </section>
+    </main>
+
+    <!-- rodapé, o ano é atualizado pelo JavaScript -->
+    <footer class="rodape">
+      <p>
+        <strong>Porto Humano</strong>, operadora fictícia criada para fins de
+        estudo.
+      </p>
+      <ul>
+        <li>Ouvidoria: <a href="tel:08000005678">0800 000 5678</a></li>
+        <li>
+          E-mail:
+          <a href="mailto:ouvidoria@portohumano.exemplo"
+            >ouvidoria@portohumano.exemplo</a
+          >
+        </li>
+        <li>Emergência: <a href="tel:192">SAMU 192</a></li>
+      </ul>
+      <p>
+        &copy; <span id="ano">2026</span> Porto Humano. Todos os direitos
+        reservados.
+      </p>
+    </footer>
+    <script src="js/script.js" defer></script>
+  </body>
+</html>
