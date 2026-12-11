@@ -78,13 +78,24 @@
       </p>
 
       <!-- imagem informativa: mostra o atendimento acessível, então o alt descreve a cena -->
-      <img
-        class="foto-contato"
-        src="img/atendimento.jpg"
-        alt="Atendente com fone de ouvido conversa com um senhor em cadeira de rodas no balcão da clínica, enquanto uma intérprete de Libras aparece na tela do computador"
-        width="1024"
-        height="683"
-      />
+      <figure class="figura-contato">
+        <img
+          class="foto-contato"
+          id="imagem-contato"
+          src="img/atendimento.jpg"
+          alt="Atendente com fone de ouvido conversa com um senhor em cadeira de rodas no balcão da clínica, enquanto uma intérprete de Libras aparece na tela do computador"
+          width="1024"
+          height="683"
+        />
+        <button
+          type="button"
+          class="btn-filtro"
+          aria-controls="imagem-contato"
+          aria-pressed="false"
+        >
+          Imagem em preto e branco
+        </button>
+      </figure>
 
       <section class="formulario" aria-labelledby="titulo-formulario">
         <h2 id="titulo-formulario">Formulário de solicitação</h2>

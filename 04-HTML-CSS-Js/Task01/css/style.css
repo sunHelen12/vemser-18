@@ -254,7 +254,7 @@ figcaption,
 .hero-imagem img { width: 100%; }
 
 /* filtro visual ligado pelo botão: preto e branco com mais contraste */
-.hero-imagem img.filtro-ativo { filter: grayscale(100%) contrast(1.2); }
+img.filtro-ativo { filter: grayscale(100%) contrast(1.2); }
 
 figcaption { margin-block: 0.75rem; }
 
@@ -309,7 +309,10 @@ section:has(> .card) > h2 { flex-basis: 100%; }
 .card-emergencia { border: 2px solid var(--cor-alerta); }
 .card-emergencia h3 { color: var(--cor-alerta); }
 
-/* foto decorativa do contato: faixa larga sem distorcer a imagem */
+/* foto do contato: faixa larga sem distorcer a imagem */
+.figura-contato { margin: 0 0 3rem; }
+.figura-contato button { margin-top: 0.75rem; }
+
 .foto-contato {
   width: 100%;
   max-height: 22rem;

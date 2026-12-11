@@ -64,14 +64,16 @@ btnContraste?.addEventListener("click", () => {
 
 aplicarContraste(ler("altoContraste") === "true");
 
-// Filtro na imagem do banner 
-const btnFiltro = document.querySelector("#btn-filtro");
-const imagemBanner = document.querySelector("#imagem-banner");
+// Filtro preto e branco nas imagens
+// cada botão encontra a sua imagem pelo aria-controls
+document.querySelectorAll(".btn-filtro").forEach((botao) => {
+  const imagem = document.getElementById(botao.getAttribute("aria-controls"));
 
-btnFiltro?.addEventListener("click", () => {
-  const ligado = btnFiltro.getAttribute("aria-pressed") !== "true";
-  imagemBanner?.classList.toggle("filtro-ativo", ligado);
-  btnFiltro.setAttribute("aria-pressed", String(ligado));
+  botao.addEventListener("click", () => {
+    const ligado = botao.getAttribute("aria-pressed") !== "true";
+    imagem?.classList.toggle("filtro-ativo", ligado);
+    botao.setAttribute("aria-pressed", String(ligado));
+  });
 });
 
 // Formulário de contato
