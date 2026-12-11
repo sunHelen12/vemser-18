@@ -1,0 +1,510 @@
+/* Variáveis */
+:root {
+  /* cores */
+  --cor-fundo: #F7FAFC;
+  --cor-superficie: #FFFFFF;
+  --cor-fundo-destaque: #E6F0F9;
+  --cor-texto: #1A2B3C;
+  --cor-texto-apoio: #4A5868;
+  --cor-primaria: #0B4F8A;
+  --cor-secundaria: #1E7045;
+  --cor-alerta: #B42318;
+  --cor-borda: #6B7A8A;
+  --cor-foco: #D9480F;
+  --cor-sobre-botao: #FFFFFF;
+
+  /* tipografia e medidas */
+  --fonte: "Atkinson Hyperlegible", Arial, sans-serif;
+  --espaco: 1rem;
+  --largura-site: 72rem;
+  --raio: 0.5rem;
+}
+
+/* Modo alto contraste: só troca as variáveis */
+body.alto-contraste {
+  --cor-fundo: #000000;
+  --cor-superficie: #000000;
+  --cor-fundo-destaque: #000000;
+  --cor-texto: #FFFFFF;
+  --cor-texto-apoio: #FFFFFF;
+  --cor-primaria: #FFD700;
+  --cor-secundaria: #FFD700;
+  --cor-alerta: #FFD700;
+  --cor-borda: #FFFFFF;
+  --cor-foco: #FFD700;
+  --cor-sobre-botao: #000000;
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fonte);
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.75rem; margin-top: 0; }
+h3 { font-size: 1.25rem; }
+
+/* largura de leitura confortável */
+p, li, dd { max-width: 65ch; }
+
+a {
+  color: var(--cor-primaria);
+  text-underline-offset: 0.2em;
+}
+
+a:hover { text-decoration-thickness: 2px; }
+body.alto-contraste a { text-decoration: underline; }
+
+/* foco sempre visível ao navegar pelo teclado */
+:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 3px;
+}
+
+/* bordas arredondadas iguais em todo o site */
+button, .botao, .card, fieldset, input, textarea,
+.hero-imagem img, #mensagem-formulario {
+  border-radius: var(--raio);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--espaco);
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background-color: var(--cor-primaria);
+  color: var(--cor-sobre-botao);
+  font-weight: 700;
+}
+
+.skip-link:focus { top: var(--espaco); }
+
+/* Botões */
+button,
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--cor-primaria);
+  background-color: var(--cor-primaria);
+  color: var(--cor-sobre-botao);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* hover e botão ligado (aria-pressed="true") usam a cor secundária */
+button:hover,
+.botao:hover,
+button[aria-pressed="true"] {
+  background-color: var(--cor-secundaria);
+  border-color: var(--cor-secundaria);
+}
+
+.botao-secundario {
+  background-color: var(--cor-superficie);
+  color: var(--cor-primaria);
+}
+
+.botao-secundario:hover { color: var(--cor-sobre-botao); }
+
+.botao-emergencia {
+  background-color: var(--cor-alerta);
+  border-color: var(--cor-alerta);
+}
+
+/* Cabeçalho */
+.cabecalho {
+  background-color: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.barra-acessibilidade {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem var(--espaco);
+  background-color: var(--cor-fundo-destaque);
+}
+
+.barra-acessibilidade button {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* menu, área principal e rodapé usam a mesma largura máxima centralizada */
+.menu,
+main,
+.rodape > * {
+  width: 100%;
+  max-width: var(--largura-site);
+  margin-inline: auto;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco);
+  padding: var(--espaco);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  text-decoration: none;
+}
+
+.logo img { width: 3.5rem; }
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  color: var(--cor-texto);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* página ativa: além da cor, um sublinhado (não depende só da cor) */
+.menu ul a:hover,
+.menu ul a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+.menu ul a[aria-current="page"] {
+  color: var(--cor-primaria);
+  text-decoration-thickness: 3px;
+}
+
+/* Conteúdo principal */
+main {
+  flex: 1; /* empurra o rodapé para o fim da tela */
+  padding: var(--espaco);
+}
+
+main > section { margin-block: 3rem; }
+
+.introducao,
+.hero-texto p {
+  font-size: 1.15rem;
+}
+
+/* textos de apoio: introdução, legenda e dicas */
+.introducao,
+figcaption,
+.dica {
+  color: var(--cor-texto-apoio);
+}
+
+/* Topo da página inicial */
+.destaque { color: var(--cor-secundaria); }
+
+.hero-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-imagem { margin: 2rem 0 0; }
+.hero-imagem img { width: 100%; }
+
+/* filtro visual ligado pelo botão: preto e branco com mais contraste */
+.hero-imagem img.filtro-ativo { filter: grayscale(100%) contrast(1.2); }
+
+figcaption { margin-block: 0.75rem; }
+
+/* em telas largas o texto fica ao lado da imagem, sem cobrir as pessoas */
+@media (min-width: 64rem) {
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .hero-imagem { margin: 0; }
+  .hero-texto h1 { margin-top: 0; }
+}
+
+/* Cards */
+/* flex com quebra: os cards sempre ocupam a linha inteira, com 3 ou 4 itens */
+section:has(> .card) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco);
+}
+
+section:has(> .card) > h2 { flex-basis: 100%; }
+
+.card {
+  flex: 1 1 15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+}
+
+.card h3,
+.card p {
+  margin: 0;
+}
+
+.card h3,
+.glossario dt {
+  color: var(--cor-primaria);
+}
+
+.card .botao {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.card-emergencia { border: 2px solid var(--cor-alerta); }
+.card-emergencia h3 { color: var(--cor-alerta); }
+
+/* foto decorativa do contato: faixa larga sem distorcer a imagem */
+.foto-contato {
+  width: 100%;
+  max-height: 22rem;
+  object-fit: cover;
+  border-radius: var(--raio);
+}
+
+/* infográfico de etapas em planos */
+.etapas figure { margin: 0; }
+.etapas img { width: 100%; } /* ocupa toda a largura do conteúdo */
+
+/* passo a passo */
+.passos ol { padding-left: 1.5rem; }
+.passos li { margin-bottom: 0.5rem; }
+
+/* Tabela de carências */
+.tabela-container { overflow-x: auto; } /* rola para o lado em telas pequenas, sem cortar */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--cor-superficie);
+}
+
+caption {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--cor-borda);
+  text-align: left;
+}
+
+thead th {
+  background-color: var(--cor-primaria);
+  color: var(--cor-sobre-botao);
+}
+
+tbody th { background-color: var(--cor-fundo-destaque); }
+
+/* Glossário */
+.glossario dt {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+.glossario dd { margin-left: 0; }
+
+/* Formulário */
+form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* campos lado a lado em telas largas, um embaixo do outro em telas pequenas */
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 1rem 1.5rem;
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-superficie);
+}
+
+legend {
+  padding: 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+legend,
+label {
+  font-weight: 700;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* mensagem, autorização e erros soltos ocupam a linha toda */
+.campo:has(textarea),
+.opcao:has([type="checkbox"]),
+fieldset > .erro {
+  grid-column: 1 / -1;
+}
+
+input,
+textarea {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--cor-borda);
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* placeholder com contraste suficiente, mas diferente do texto digitado */
+::placeholder {
+  color: var(--cor-texto-apoio);
+  opacity: 1;
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+.opcao label { font-weight: 400; }
+
+/* radio e checkbox maiores, mais fáceis de clicar */
+.opcao input {
+  width: 1.5rem;
+  height: 1.5rem;
+  min-height: auto;
+  flex-shrink: 0;
+  accent-color: var(--cor-primaria);
+}
+
+.dica {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* erro: borda vermelha E mensagem em texto */
+[aria-invalid="true"] { border-color: var(--cor-alerta); }
+
+.erro {
+  margin: 0;
+  font-weight: 700;
+  color: var(--cor-alerta);
+}
+
+#mensagem-formulario:not(:empty) {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 2px solid var(--cor-primaria);
+  background-color: var(--cor-fundo-destaque);
+}
+
+form button[type="submit"] { justify-self: start; }
+
+/* Rodapé */
+.rodape {
+  padding: 2rem var(--espaco);
+  background-color: var(--cor-primaria);
+}
+
+.rodape,
+.rodape a {
+  color: var(--cor-sobre-botao);
+}
+
+.rodape ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* no rodapé azul, o foco laranja teria pouco contraste: usamos branco */
+.rodape :focus-visible { outline-color: var(--cor-sobre-botao); }
+
+/* Telas pequenas */
+@media (max-width: 40rem) {
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.4rem; }
+
+  .menu ul {
+    width: 100%;
+    flex-direction: column;
+  }
+}
+
+/* Respeito a quem prefere menos movimento */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
