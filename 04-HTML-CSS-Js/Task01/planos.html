@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Planos Individual, Familiar e Empresarial da Porto Humano e tabela de prazos de carência."
+    />
+    <title>Planos e coberturas | Porto Humano</title>
+
+    <!-- favicon -->
+    <link rel="icon" href="favicon.ico" />
+
+    <!-- fonte acessível: Atkinson Hyperlegible -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- skip link: primeiro item focável da página -->
+    <a class="skip-link" href="#conteudo-principal"
+      >Pular para o conteúdo principal</a
+    >
+
+    <header class="cabecalho">
+      <!-- barra de acessibilidade -->
+      <section
+        class="barra-acessibilidade"
+        aria-label="Recursos de acessibilidade"
+      >
+        <button
+          type="button"
+          id="btn-diminuir"
+          aria-label="A- diminuir tamanho do texto"
+        >
+          A-
+        </button>
+        <button
+          type="button"
+          id="btn-aumentar"
+          aria-label="A+ aumentar tamanho do texto"
+        >
+          A+
+        </button>
+        <button type="button" id="btn-contraste" aria-pressed="false">
+          Alto contraste
+        </button>
+      </section>
+
+      <nav class="menu" aria-label="Navegação principal">
+        <a href="index.html" class="logo">
+          <img src="img/logo.png" alt="" width="512" height="512" />
+          <span>Porto Humano</span>
+        </a>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li>
+            <a href="planos.html" aria-current="page">Planos e coberturas</a>
+          </li>
+          <li><a href="contato.html">Cotação e atendimento</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="conteudo-principal">
+      <h1>Planos e coberturas</h1>
+
+      <p class="introducao">
+        Conheça as modalidades da Porto Humano e os prazos de carência de cada
+        procedimento. Todos os planos incluem atendimento em Libras e rede
+        acessível.
+      </p>
+
+      <!-- modalidades: h2 para a seção, h3 para cada plano -->
+      <section class="modalidades" aria-labelledby="titulo-modalidades">
+        <h2 id="titulo-modalidades">Nossas modalidades</h2>
+
+        <article class="card">
+          <h3>Individual</h3>
+          <p>
+            Para uma pessoa, com consultas, exames, internações e teleconsulta
+            24 horas.
+          </p>
+          <ul>
+            <li>Cobertura nacional</li>
+            <li>Coparticipação opcional</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Familiar</h3>
+          <p>
+            Para o titular e seus dependentes, com desconto a partir do segundo
+            integrante.
+          </p>
+          <ul>
+            <li>Inclui cônjuge e filhos</li>
+            <li>Acompanhamento pediátrico e pré-natal</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Empresarial</h3>
+          <p>
+            Para empresas a partir de 2 vidas, com gestão online dos
+            beneficiários.
+          </p>
+          <ul>
+            <li>Carências reduzidas</li>
+            <li>Programas de saúde no trabalho</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- infográfico: imagem informativa, então o alt descreve todo o conteúdo -->
+      <section class="etapas" aria-labelledby="titulo-etapas">
+        <h2 id="titulo-etapas">Como usar o seu plano</h2>
+        <figure>
+          <img
+            src="img/etapas-plano.svg"
+            alt="Infográfico com 4 etapas: 1, contrate escolhendo a modalidade ideal para você; 2, aguarde a carência, com urgências liberadas em 24 horas; 3, agende pelo site, telefone ou videochamada; 4, seja atendido em clínica própria ou na rede credenciada."
+            width="960"
+            height="300"
+          />
+          <figcaption>Do contrato à consulta em quatro passos.</figcaption>
+        </figure>
+      </section>
+
+      <!-- tabela acessível: caption, thead, tbody e th com scope -->
+      <section class="carencias" aria-labelledby="titulo-carencias">
+        <h2 id="titulo-carencias">Prazos de carência</h2>
+
+        <p>
+          Carência é o tempo que você precisa esperar, depois de contratar o
+          plano, para usar cada tipo de serviço.
+        </p>
+
+        <!-- tabindex="0" deixa a área rolável acessível pelo teclado em telas pequenas -->
+        <div
+          class="tabela-container"
+          tabindex="0"
+          role="region"
+          aria-labelledby="legenda-tabela"
+        >
+          <table>
+            <caption id="legenda-tabela">
+              Prazos de carência por procedimento e modalidade de plano
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Procedimento</th>
+                <th scope="col">Individual</th>
+                <th scope="col">Familiar</th>
+                <th scope="col">Empresarial</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Urgência e emergência</th>
+                <td>24 horas</td>
+                <td>24 horas</td>
+                <td>24 horas</td>
+              </tr>
+              <tr>
+                <th scope="row">Consultas</th>
+                <td>30 dias</td>
+                <td>30 dias</td>
+                <td>Sem carência</td>
+              </tr>
+              <tr>
+                <th scope="row">Exames simples</th>
+                <td>30 dias</td>
+                <td>30 dias</td>
+                <td>Sem carência</td>
+              </tr>
+              <tr>
+                <th scope="row">Exames complexos</th>
+                <td>180 dias</td>
+                <td>180 dias</td>
+                <td>90 dias</td>
+              </tr>
+              <tr>
+                <th scope="row">Internações e cirurgias</th>
+                <td>180 dias</td>
+                <td>180 dias</td>
+                <td>90 dias</td>
+              </tr>
+              <tr>
+                <th scope="row">Partos</th>
+                <td>300 dias</td>
+                <td>300 dias</td>
+                <td>300 dias</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- glossário: ajuda com termos técnicos - recurso do nível AAA -->
+      <section class="glossario" aria-labelledby="titulo-glossario">
+        <h2 id="titulo-glossario">Entenda os termos</h2>
+        <dl>
+          <dt>Carência</dt>
+          <dd>
+            Tempo de espera, depois da contratação, para poder usar um serviço
+            do plano.
+          </dd>
+
+          <dt>Coparticipação</dt>
+          <dd>
+            Parte do valor de uma consulta ou exame que você paga quando usa o
+            serviço.
+          </dd>
+
+          <dt>Sinistralidade</dt>
+          <dd>
+            Relação entre o quanto o plano gasta com atendimentos e o quanto
+            recebe das mensalidades.
+          </dd>
+
+          <dt>Rede própria</dt>
+          <dd>Clínicas e hospitais que pertencem à Porto Humano.</dd>
+
+          <dt>Rede credenciada</dt>
+          <dd>Clínicas, hospitais e laboratórios parceiros que atendem pelo plano.</dd>
+        </dl>
+      </section>
+
+      <p><a class="botao" href="contato.html">Solicitar cotação</a></p>
+    </main>
+
+    <!-- rodapé, o ano é atualizado pelo JavaScript -->
+    <footer class="rodape">
+      <p>
+        <strong>Porto Humano</strong>, operadora fictícia criada para fins de
+        estudo.
+      </p>
+      <ul>
+        <li>Ouvidoria: <a href="tel:08000005678">0800 000 5678</a></li>
+        <li>
+          E-mail:
+          <a href="mailto:ouvidoria@portohumano.exemplo"
+            >ouvidoria@portohumano.exemplo</a
+          >
+        </li>
+        <li>Emergência: <a href="tel:192">SAMU 192</a></li>
+      </ul>
+      <p>
+        &copy; <span id="ano">2026</span> Porto Humano. Todos os direitos
+        reservados.
+      </p>
+    </footer>
+    <script src="js/script.js" defer></script>
+  </body>
+</html>
