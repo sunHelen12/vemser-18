@@ -13,6 +13,3 @@ node_modules/
 
 # Variáveis de ambiente
 .env
-
-# Cópias das imagens originais (pesadas, não vão para o repositório)
-img/*-original.*
