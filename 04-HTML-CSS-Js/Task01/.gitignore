@@ -1,0 +1,18 @@
+# Editores (VS Code, IntelliJ)
+.vscode/
+.idea/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependências e logs (caso use npm no futuro)
+node_modules/
+*.log
+
+# Variáveis de ambiente
+.env
+
+# Cópias das imagens originais (pesadas, não vão para o repositório)
+img/*-original.*
