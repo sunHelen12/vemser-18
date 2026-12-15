@@ -1,0 +1,28 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+.directory
+.Trash-*/
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Dependências e build (caso o projeto passe a usar npm)
+node_modules/
+dist/
+build/
+
+# Logs e temporários
+*.log
+*.tmp
+.cache/
