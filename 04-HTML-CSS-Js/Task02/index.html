@@ -9,16 +9,144 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-
-    <a href="#conteudo-principal" class="skip-link"> Pular para o Contéudo Principal</a>
+    <a href="#conteudo-principal" class="skip-link">
+      Pular para o Conteúdo Principal</a
+    >
 
     <header class="header">
-        <div></div>
+      <div class="container header-content">
+        <a href="#" class="logo">
+          <img
+            src="img/logo-claro.svg"
+            alt="Toca dos CDs, Página Inicial"
+            class="logo-claro"
+            width="210"
+            height="48"
+          />
+          <img
+            src="img/logo-escuro.svg"
+            alt="Toca dos CDs, Página Inicial"
+            class="logo-escuro"
+            width="210"
+            height="48"
+          />
+        </a>
+
+        <nav aria-label="Navegação Inicial">
+          <button
+            type="button"
+            class="menu-toggle"
+            id="btn-menu"
+            aria-expanded="false"
+            aria-controls="menu-lista"
+            aria-label="Abrir Menu de Navegação"
+          >
+            ☰
+          </button>
+
+          <ul class="nav-list" id="menu-lista">
+            <li><a href="#vitrine">Catálogo</a></li>
+            <li><a href="#pedido">Reservar CD</a></li>
+            <li>
+              <button
+                type="button"
+                id="btn-contraste"
+                class="btn-outline"
+                aria-pressed="false"
+              >
+                Alto Contraste
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </header>
 
+    <main id="conteudo-principal">
+      <section class="hero" aria-labelledby="hero-titulo">
+        <div class="container hero-grid">
+          <div class="hero-texto">
+            <h1 id="hero-titulo">Volte aos anos 80 e 90, um CD de cada vez.</h1>
+            <p>Encontre os álbuns que marcaram época e reserve o seu.</p>
+            <a href="#vitrine" class="btn-primary">Ver Catálogo</a>
+          </div>
 
+          <div class="hero-imagem">
+            <img
+              src="img/capa-1.jpeg"
+              alt="Capa do álbum Midnight Signal, da banda Neon Harbor, com letras em neon"
+              width="800"
+              height="800"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </section>
 
+      <section
+        id="vitrine"
+        class="vitrine container"
+        aria-labelledby="vitrine-titulo"
+      >
+        <div class="vitrine-header">
+          <div>
+            <h2 id="vitrine-titulo">Catálogo de CDs</h2>
+            <p>Busque um artista e filtre os álbuns por década.</p>
+          </div>
 
+          <div class="controles-vitrine">
+            <div
+              class="filtros-grupo"
+              role="group"
+              aria-label="Filtrar por década"
+            >
+              <button
+                type="button"
+                class="btn-filtro ativo"
+                data-filtro="todos"
+                aria-pressed="true"
+              >
+                Todos
+              </button>
+              <button
+                type="button"
+                class="btn-filtro"
+                data-filtro="1980"
+                aria-pressed="false"
+              >
+                Anos 80
+              </button>
+              <button
+                type="button"
+                class="btn-filtro"
+                data-filtro="1990"
+                aria-pressed="false"
+              >
+                Anos 90
+              </button>
+            </div>
+
+            <form class="busca" id="form-busca" role="search">
+              <label for="campo-busca">Artista ou banda</label>
+              <input
+                type="search"
+                id="campo-busca"
+                name="artista"
+                placeholder="Ex.: Roxette"
+                required
+              />
+              <button type="submit" class="btn-secondary" id="btn-buscar">
+                Buscar
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <p id="status-vitrine" class="status-vitrine" aria-live="polite"></p>
+
+        <div class="cards-grid" id="lista-cds"></div>
+      </section>
+    </main>
     <script src="js/script.js" defer></script>
   </body>
 </html>
