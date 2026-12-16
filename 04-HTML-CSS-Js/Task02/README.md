@@ -4,11 +4,15 @@
 
 **A loja do CD clássico:** CDs de colecionador dos anos 80 e 90.
 
+## 🌐 Site no ar: [toca-cds.vercel.app](https://toca-cds.vercel.app)
+
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-663399?style=for-the-badge&logo=css&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
-<img src="docs/tela-inicial.webp" alt="Tela inicial da Toca dos CDs, com o menu, o destaque principal e as ofertas" width="100%">
+<a href="https://toca-cds.vercel.app">
+  <img src="docs/tela-inicial.webp" alt="Abrir o site da Toca dos CDs (imagem da tela inicial, com o menu, o destaque principal e as ofertas)" width="100%">
+</a>
 
 </div>
 
