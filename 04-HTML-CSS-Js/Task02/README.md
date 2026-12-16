@@ -66,8 +66,6 @@ A busca consulta a MusicBrainz e traz as capas da Cover Art Archive:
 2. Abra a pasta no VS Code.
 3. Clique em **Go Live** (extensão Live Server).
 
-Sem o VS Code, rode `python3 -m http.server` na pasta do projeto e acesse `http://localhost:8000`.
-
 A busca de álbuns, o CEP e o player precisam de internet.
 
 ## 📁 Organização
