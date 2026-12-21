@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import Image from "next/image";
 
 type VideoPlayerProps = {
@@ -16,8 +16,13 @@ export default function VideoPlayer({
 }: VideoPlayerProps) {
   const [tocando, setTocando] = useState(false);
 
-  if (tocando) {
-    return (
+  // Ao sair da página, o Next esconde a rota em vez de desmontar.
+  // A limpeza volta para a capa e remove o player, parando o som.
+  useLayoutEffect(() => {
+    return () => setTocando(false);
+  }, []);
+
+  const conteudo = tocando ? (
       <iframe
         src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&cc_load_policy=1&cc_lang_pref=pt`}
         title={titulo}
@@ -25,10 +30,7 @@ export default function VideoPlayer({
         allowFullScreen
         className="aspect-video w-full rounded-xl border border-border"
       />
-    );
-  }
-
-  return (
+  ) : (
     <button
       type="button"
       onClick={() => setTocando(true)}
@@ -55,5 +57,24 @@ export default function VideoPlayer({
       </span>
       <span className="sr-only">Assistir ao vídeo: {titulo}</span>
     </button>
+  );
+
+  return (
+    <figure>
+      {conteudo}
+      <figcaption className="mt-3 text-sm text-muted">
+        Vídeo criado com o NotebookLM, do Google, para fins didáticos. Hospedado no{" "}
+        <a
+          href={`https://youtu.be/${videoId}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-accent underline underline-offset-4 hover:no-underline"
+        >
+          YouTube
+          <span className="sr-only"> (abre em nova aba)</span>
+        </a>
+        .
+      </figcaption>
+    </figure>
   );
 }

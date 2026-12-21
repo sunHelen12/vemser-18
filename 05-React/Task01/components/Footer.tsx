@@ -23,6 +23,10 @@ export default function Footer() {
               Transpilação, React e Next.js explicados com calma, um degrau por
               vez.
             </p>
+            <p className="max-w-xs text-xs text-muted">
+              Os vídeos das aulas foram criados com o NotebookLM, do Google, para
+              fins didáticos, e estão hospedados no YouTube.
+            </p>
           </div>
 
           <div>
@@ -49,7 +53,7 @@ export default function Footer() {
             <ul className="mt-3 flex flex-col gap-2 text-sm text-muted">
               <li>
                 <a
-                  href="COLE_AQUI_O_LINK_DO_REPOSITORIO"
+                  href="https://github.com/sunHelen12/vemser-18/tree/main/05-React/Task01"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-accent"
@@ -58,13 +62,12 @@ export default function Footer() {
                   <span className="sr-only"> (abre em nova aba)</span>
                 </a>
               </li>
-              <li>Vem Ser 18 · DBC</li>
-              <li>Módulo de React</li>
+              <li>Vem Ser 18 · DBC</li>             
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 sm:pr-20 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 TuxinhoDev. Feito por Helen.</p>
           <a
             href="#"
