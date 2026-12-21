@@ -7,17 +7,31 @@
   --surface: #ffffff; /* cards e caixas */
   --border: #e2e8f0; /* linhas e bordas */
   --accent: #2563eb; /* destaque --> links e pinguins */
+  color-scheme: light;
 }
 
+/* Tema escuro do sistema, a menos que a pessoa escolha o claro na barra */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema="claro"]) {
     --background: #0b1120;
     --foreground: #e2e8f0;
     --muted: #94a3b8;
     --surface: #1e293b;
     --border: #1e293b;
     --accent: #60a5fa;
+    color-scheme: dark;
   }
+}
+
+/* Tema escuro escolhido na barra de acessibilidade */
+:root[data-tema="escuro"] {
+  --background: #0b1120;
+  --foreground: #e2e8f0;
+  --muted: #94a3b8;
+  --surface: #1e293b;
+  --border: #1e293b;
+  --accent: #60a5fa;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -35,5 +49,63 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Animações do Site*/
+@theme {
+  --animate-flutuar: flutuar 3s ease-in-out infinite;
+
+  @keyframes flutuar {
+    0%, 
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    } 
+  }
+
+  --animate-aparecer: aparecer 0.4s ease-out;
+
+  @keyframes aparecer{
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+/* Barra de acessibilidade: pausar animações */
+[data-pausado] *,
+[data-pausado] *::before,
+[data-pausado] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Barra de acessibilidade: imagens em preto e branco */
+[data-cinza] img,
+[data-cinza] iframe {
+  filter: grayscale(1);
+}
+
+/* Barra de acessibilidade: alto contraste (vale nos dois temas) */
+:root[data-contraste] {
+  --background: #000000;
+  --foreground: #ffffff;
+  --muted: #ffffff;
+  --surface: #000000;
+  --border: #ffffff;
+  --accent: #ffff00;
+  color-scheme: dark;
+}
+
+/* No alto contraste, links sempre sublinhados */
+[data-contraste] a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

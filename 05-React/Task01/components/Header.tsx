@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { links } from "@/lib/links";
+import MenuNav from "@/components/MenuNav";
 
 export default function Header() {
   return (
@@ -16,15 +16,7 @@ export default function Header() {
           />
           <span className="text-xl font-bold text-foreground">TuxinhoDev</span>
         </Link>
-        <ul className="flex gap-8">
-          {links.map((link) => (
-            <li key={link.href}>
-              <Link href={link.href} className="text-muted hover:text-accent">
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <MenuNav />
       </nav>
     </header>
   );
