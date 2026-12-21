@@ -6,6 +6,15 @@ Mini site educativo em **Next.js**, feito para a Task01 do módulo de React do *
 - **React + Vite:** React DOM, Vite e React Router.
 - **Next.js:** App Router, Pages Router, Server Components e Client Components.
 
+> ### 🐧 [Acesse o site no ar: tuxinho-dev.vercel.app](https://tuxinho-dev.vercel.app)
+>
+> | Página | Link |
+> | --- | --- |
+> | Início | [tuxinho-dev.vercel.app](https://tuxinho-dev.vercel.app) |
+> | Transpilação | [/transpilacao](https://tuxinho-dev.vercel.app/transpilacao) |
+> | React + Vite | [/react-vite](https://tuxinho-dev.vercel.app/react-vite) |
+> | Next.js | [/nextjs](https://tuxinho-dev.vercel.app/nextjs) |
+
 ![Página inicial do TuxinhoDev, com o título "Aprenda Next.js com o Tuxinho" e o pinguim acenando](docs/imagens/inicio.png)
 
 ## Sumário
@@ -128,7 +137,7 @@ Os componentes ficam fora de `app/` de propósito: no App Router, só vira rota 
 
 ## Como rodar o projeto
 
-Requisito: Node.js 20.9 ou mais recente.
+O site está publicado na Vercel em [tuxinho-dev.vercel.app](https://tuxinho-dev.vercel.app). Para rodar no seu computador, o requisito é o Node.js 20.9 ou mais recente.
 
 ```bash
 npm install
